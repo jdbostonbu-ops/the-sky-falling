@@ -1,5 +1,5 @@
 <div align="center">
-<img src="https://img.shields.io/badge/🦕%20THE%20SKY%20IS%20FALLING-Catch%20the%20Shapes!-9B5DE5?style=for-the-badge&labelColor=0A0E1A&color=9B5DE5" alt="The Sky is Falling" width="650" />
+<img src="sky-falling-logo.svg" alt="The Sky is Falling" width="300" />
 
 <br />
 <br />

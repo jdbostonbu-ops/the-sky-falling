@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- ============================================================
+       The Sky is Falling — Logo
+       A 2D rendering of the game's 3D dinosaur character.
+       Matches Dinosaur.tsx geometry: sphere body, cone tail,
+       cylinder neck, head with spikes, woven basket.
+       Colors pulled from lib/palette.ts.
+       ============================================================ -->
+
+  <defs>
+    <!-- Background: matches game's dark navy night sky -->
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1a2540" />
+      <stop offset="100%" stop-color="#0A0E1A" />
+    </radialGradient>
+
+    <!-- Body gradient: cool blue key light + warm orange fill, like the game's lighting rig -->
+    <radialGradient id="bodyGrad" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#5FE5CC" />
+      <stop offset="55%" stop-color="#2ECCB6" />
+      <stop offset="100%" stop-color="#1F8F7E" />
+    </radialGradient>
+
+    <!-- Head/neck gradient (same dinosaur color) -->
+    <radialGradient id="headGrad" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5FE5CC" />
+      <stop offset="60%" stop-color="#2ECCB6" />
+      <stop offset="100%" stop-color="#1F8F7E" />
+    </radialGradient>
+
+    <!-- Tail gradient -->
+    <linearGradient id="tailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ECCB6" />
+      <stop offset="100%" stop-color="#1F8F7E" />
+    </linearGradient>
+
+    <!-- Outfit (hoodie color from Dinosaur.tsx) -->
+    <linearGradient id="outfitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166" />
+      <stop offset="100%" stop-color="#E5B040" />
+    </linearGradient>
+
+    <!-- Basket weave (matches A9712E + C98A3E from game) -->
+    <linearGradient id="basketGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C98A3E" />
+      <stop offset="100%" stop-color="#8B5A20" />
+    </linearGradient>
+
+    <!-- Stars/sparkle -->
+    <radialGradient id="starGrad">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle drop shadow on dinosaur -->
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="6" result="offsetBlur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.45" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="248" fill="url(#bgGrad)" stroke="#9B5DE5" stroke-width="4" opacity="0.95" />
+
+  <!-- Starfield -->
+  <g opacity="0.85">
+    <circle cx="100" cy="90" r="2.5" fill="#FFFFFF" />
+    <circle cx="160" cy="60" r="1.5" fill="#8899BB" />
+    <circle cx="380" cy="80" r="2" fill="#FFFFFF" />
+    <circle cx="440" cy="140" r="1.5" fill="#8899BB" />
+    <circle cx="80" cy="200" r="1.8" fill="#FFFFFF" />
+    <circle cx="420" cy="240" r="2" fill="#8899BB" />
+    <circle cx="350" cy="120" r="1.2" fill="#FFFFFF" />
+    <circle cx="130" cy="140" r="1.2" fill="#FFFFFF" />
+    <circle cx="220" cy="70" r="1.5" fill="#FFFFFF" />
+    <circle cx="300" cy="50" r="1.8" fill="#8899BB" />
+  </g>
+
+  <!-- Falling shapes (game's signature elements) -->
+  <!-- Cube falling left -->
+  <g transform="translate(110 175) rotate(20)" opacity="0.9">
+    <rect x="-14" y="-14" width="28" height="28" fill="#FF5CAD" />
+    <polygon points="-14,-14 -7,-22 21,-22 14,-14" fill="#FF8AC5" />
+    <polygon points="14,-14 21,-22 21,6 14,14" fill="#D04A8E" />
+  </g>
+
+  <!-- Icosahedron-ish falling right -->
+  <g transform="translate(395 200) rotate(-15)" opacity="0.9">
+    <polygon points="0,-18 16,-6 12,14 -12,14 -16,-6" fill="#4DA3FF" />
+    <polygon points="0,-18 16,-6 0,0" fill="#7BBEFF" />
+    <polygon points="16,-6 12,14 0,0" fill="#3F88D6" />
+  </g>
+
+  <!-- Torus (ring) falling middle-back -->
+  <g transform="translate(260 110)" opacity="0.85">
+    <ellipse cx="0" cy="0" rx="18" ry="7" fill="none" stroke="#9B5DE5" stroke-width="6" />
+  </g>
+
+  <!-- Small cube top right -->
+  <g transform="translate(355 145) rotate(35)" opacity="0.8">
+    <rect x="-9" y="-9" width="18" height="18" fill="#FF8A3D" />
+    <polygon points="-9,-9 -4,-15 14,-15 9,-9" fill="#FFA866" />
+  </g>
+
+  <!-- ============================================================
+       THE DINOSAUR — built from primitive shapes matching the
+       3D model: body sphere, tail cone, neck, head, spikes,
+       legs, arms, and basket.
+       ============================================================ -->
+  <g filter="url(#softShadow)" transform="translate(256 290)">
+
+    <!-- Tail (cone shape pointing back-left) -->
+    <path d="M -55 -10 Q -95 -20 -110 -5 Q -90 0 -55 5 Z" fill="url(#tailGrad)" />
+
+    <!-- Legs (two cylinders) -->
+    <ellipse cx="-22" cy="78" rx="13" ry="22" fill="#1F8F7E" />
+    <ellipse cx="22" cy="78" rx="13" ry="22" fill="#1F8F7E" />
+    <!-- Toe accents -->
+    <ellipse cx="-22" cy="98" rx="14" ry="5" fill="#155F52" />
+    <ellipse cx="22" cy="98" rx="14" ry="5" fill="#155F52" />
+
+    <!-- Body (sphere, slightly squashed) -->
+    <ellipse cx="0" cy="20" rx="62" ry="58" fill="url(#bodyGrad)" />
+
+    <!-- Outfit band (cylinder around body) -->
+    <ellipse cx="0" cy="35" rx="62" ry="22" fill="url(#outfitGrad)" />
+    <!-- Outfit highlight -->
+    <ellipse cx="-15" cy="30" rx="20" ry="5" fill="#FFE099" opacity="0.5" />
+
+    <!-- Arms reaching forward to hold basket -->
+    <ellipse cx="-46" cy="-10" rx="11" ry="22" fill="#2ECCB6" transform="rotate(-25 -46 -10)" />
+    <ellipse cx="46" cy="-10" rx="11" ry="22" fill="#2ECCB6" transform="rotate(25 46 -10)" />
+
+    <!-- Neck (cylinder) -->
+    <ellipse cx="0" cy="-40" rx="20" ry="24" fill="url(#headGrad)" />
+
+    <!-- Head (sphere) -->
+    <ellipse cx="0" cy="-70" rx="38" ry="34" fill="url(#headGrad)" />
+
+    <!-- Spikes along head (three cones, like game) -->
+    <polygon points="-22,-95 -16,-114 -10,-95" fill="#FFFFFF" />
+    <polygon points="-5,-100 0,-122 5,-100" fill="#FFFFFF" />
+    <polygon points="10,-95 16,-114 22,-95" fill="#FFFFFF" />
+
+    <!-- Snout (box pushed forward / down) -->
+    <ellipse cx="0" cy="-58" rx="22" ry="14" fill="url(#headGrad)" />
+    <!-- Snout bottom -->
+    <ellipse cx="0" cy="-54" rx="20" ry="6" fill="#1F8F7E" opacity="0.4" />
+
+    <!-- Eyes (white spheres with dark pupils) -->
+    <circle cx="-14" cy="-75" r="9" fill="#FFFFFF" />
+    <circle cx="14" cy="-75" r="9" fill="#FFFFFF" />
+    <circle cx="-12" cy="-73" r="5" fill="#111111" />
+    <circle cx="16" cy="-73" r="5" fill="#111111" />
+    <!-- Eye shine -->
+    <circle cx="-10" cy="-75" r="1.8" fill="#FFFFFF" />
+    <circle cx="18" cy="-75" r="1.8" fill="#FFFFFF" />
+
+    <!-- Mouth (thin dark box) -->
+    <rect x="-7" y="-50" width="14" height="2.5" rx="1" fill="#111111" />
+
+    <!-- BASKET (cylinder + rim, woven look) -->
+    <!-- Basket back rim shadow -->
+    <ellipse cx="0" cy="-12" rx="38" ry="9" fill="#7A4A18" />
+    <!-- Basket body -->
+    <path d="M -38 -12 L -32 28 Q 0 38 32 28 L 38 -12 Z" fill="url(#basketGrad)" />
+    <!-- Basket weave lines -->
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="#7A4A18" stroke-width="1.5" opacity="0.6" />
+    <line x1="-28" y1="10" x2="28" y2="10" stroke="#7A4A18" stroke-width="1.5" opacity="0.6" />
+    <line x1="-26" y1="20" x2="26" y2="20" stroke="#7A4A18" stroke-width="1.5" opacity="0.6" />
+    <line x1="-15" y1="-12" x2="-12" y2="28" stroke="#7A4A18" stroke-width="1" opacity="0.5" />
+    <line x1="0" y1="-12" x2="0" y2="32" stroke="#7A4A18" stroke-width="1" opacity="0.5" />
+    <line x1="15" y1="-12" x2="12" y2="28" stroke="#7A4A18" stroke-width="1" opacity="0.5" />
+    <!-- Basket rim (torus) -->
+    <ellipse cx="0" cy="-12" rx="38" ry="9" fill="none" stroke="#C98A3E" stroke-width="5" />
+    <ellipse cx="0" cy="-12" rx="38" ry="9" fill="none" stroke="#FFD8A0" stroke-width="1.5" opacity="0.6" />
+
+    <!-- A small caught shape inside the basket (cube) -->
+    <g transform="translate(0 0) rotate(15)">
+      <rect x="-7" y="-7" width="14" height="14" fill="#FFD166" />
+      <polygon points="-7,-7 -3,-11 11,-11 7,-7" fill="#FFE099" />
+    </g>
+  </g>
+
+  <!-- Tiny grid suggestion at bottom (game floor hint) -->
+  <g opacity="0.25" stroke="#2ECCB6" stroke-width="1.2" fill="none">
+    <line x1="80" y1="430" x2="432" y2="430" />
+    <line x1="100" y1="450" x2="412" y2="450" />
+    <line x1="140" y1="470" x2="372" y2="470" />
+  </g>
+</svg>
