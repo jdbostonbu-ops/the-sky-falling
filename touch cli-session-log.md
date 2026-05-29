@@ -86,3 +86,33 @@ After restarting Vite, http://localhost:5173/api/scores/top returned the row I P
 
 **One thing I'd do differently:**
 For tiny well-defined config edits, just edit the file directly instead of using Codex. Codex re-locating the file, generating a preview, asking for confirmation, etc. took longer than typing 8 lines myself. Reserve Codex for changes that genuinely benefit from file-aware editing — multi-file changes, logic that needs context, or anywhere I'd save time on context-sharing.
+
+# Development plans
+
+[Player catches shape]
+ ↓
+[Frontend: setScore(s + 1)] ← what you just did
+ ↓
+[Player clicks Save Score, types name]
+ ↓
+[Browser: fetch("/api/scores", { method: "POST", body: JSON.stringify({name, score}) })]
+ ↓
+[Vite proxy forwards to localhost:3001]
+ ↓
+[Backend: validate input, INSERT INTO scores]
+ ↓
+[SQLite: scores.db on disk]
+ ↓
+[Backend: return inserted row as JSON]
+ ↓
+[Frontend: clear score, show "Saved!"]
+
+[Later — Leaderboard renders]
+ ↓
+[Browser: fetch("/api/scores/top")]
+ ↓
+[Vite proxy → backend → SQLite SELECT → JSON response]
+ ↓
+[Frontend: display top 10 scores in a list]
+
+

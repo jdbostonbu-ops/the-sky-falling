@@ -43,7 +43,7 @@ import { Dinosaur } from "./components/Dinosaur";
 import { FallingShape } from "./components/FallingShape";
 import { SpeechBubble } from "./components/SpeechBubble";
 import { Controls } from "./components/Controls";
-
+import { Leaderboard } from "./components/Leaderboard";
 // ------------------------------------------------------------
 // A small invisible floor used for click-to-drop and drag math:
 // it raycasts the pointer onto the y = -1.1 plane.
@@ -108,6 +108,9 @@ export const App = () => {
   // When the player is dragging a dinosaur, the camera must NOT
   // orbit — otherwise OrbitControls and the drag fight each other.
   const [orbitEnabled, setOrbitEnabled] = useState<boolean>(true);
+  const [score, setScore] = useState<number>(0);
+  const [saving, setSaving] = useState<boolean>(false);
+  const [leaderboardKey, setLeaderboardKey] = useState<number>(0);
 
   // --- REFS: things the loop needs without causing re-renders ---
   const audioRef = useRef(createAudio());
@@ -189,6 +192,7 @@ export const App = () => {
               reaction: "caught",
               reactionTimer: 50,
             };
+            setScore((s) => s + 1); // increment score on catch
             audioRef.current.play("caught");
           } else if (overBody && c.reaction !== "ouch") {
             updatedChars[i] = {
@@ -289,6 +293,41 @@ export const App = () => {
     audioRef.current.unlock();
     setMuted((m) => !m);
   }, []);
+
+  // Save the current score to the backend. Prompts the player for a name,
+// POSTs to /api/scores, resets the in-game score on success.
+const handleSaveScore = useCallback(async () => {
+ if (score === 0) return;
+
+ const rawName = window.prompt("Enter your name for the leaderboard:");
+ if (rawName === null) return; // user cancelled
+ const player_name = rawName.trim().slice(0, 50);
+ if (player_name === "") {
+ alert("Please enter a name to save your score.");
+ return;
+ }
+
+ setSaving(true);
+ try {
+ const response = await fetch("/api/scores", {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({ player_name, score }),
+ });
+ if (!response.ok) {
+ throw new Error(`Server responded with ${response.status}`);
+ }
+ await response.json();
+ setScore(0);
+ setLeaderboardKey((k) => k + 1); // trigger leaderboard refresh
+ alert(`Score saved! Welcome to the leaderboard, ${player_name}.`);
+ } catch (err) {
+ const message = err instanceof Error ? err.message : "Unknown error";
+ alert(`Could not save score: ${message}`);
+ } finally {
+ setSaving(false);
+ }
+}, [score]);
 
   // --- world interaction ---
   // grabbing a character starts a drag
@@ -411,12 +450,36 @@ export const App = () => {
         </div>
       </div>
 
+ 
+
+      {/* score overlay (top-right corner) */}
+        <div
+        style={{
+        position: "absolute",
+        top: 16,
+        right: 20,
+        fontFamily: "system-ui, sans-serif",
+        color: "#F0F2F6",
+        textAlign: "right",
+        pointerEvents: "none",
+        }}
+        >
+        <div style={{ fontSize: "13px", color: "#9B5DE5", marginBottom: 4 }}>
+        SCORE
+        </div>
+        <div style={{ fontSize: "32px", fontWeight: 700 }}>{score}</div>
+        </div>
+        <Leaderboard refreshKey={leaderboardKey} />
+
       <Controls
         muted={muted}
+        score={score}
+        saving={saving}
         onMakeItRain={handleMakeItRain}
         onAddCharacter={handleAddCharacter}
         onClearShapes={handleClearShapes}
         onToggleMute={handleToggleMute}
+        onSaveScore={handleSaveScore}
       />
     </div>
   );
