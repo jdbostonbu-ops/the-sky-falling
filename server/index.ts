@@ -3,9 +3,13 @@ import express from "express";
 import db from "./db.js";
 
 const app = express();
-const port = 3001;
+const port = Number(process.env.PORT) || 3001;
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://the-sky-falling.vercel.app",
+];
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.post("/api/scores", (req, res) => {
@@ -53,5 +57,5 @@ app.get("/api/scores/top", (_req, res) => {
 });
 
 app.listen(port, () => {
-  console.log("Server listening on http://localhost:3001");
+  console.log(`Server listening on port ${port}`);
 });

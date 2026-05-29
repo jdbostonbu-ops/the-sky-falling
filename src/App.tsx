@@ -26,6 +26,7 @@ import { Vector3, Plane } from "three";
 
 import type { Character, Shape } from "./lib/types";
 import { createAudio } from "./lib/audio";
+import { apiUrl } from "./lib/api";
 import { BACKGROUND } from "./lib/palette";
 import {
   createShapeFactory,
@@ -309,7 +310,7 @@ const handleSaveScore = useCallback(async () => {
 
  setSaving(true);
  try {
- const response = await fetch("/api/scores", {
+ const response = await fetch(apiUrl("/api/scores"), {
  method: "POST",
  headers: { "Content-Type": "application/json" },
  body: JSON.stringify({ player_name, score }),

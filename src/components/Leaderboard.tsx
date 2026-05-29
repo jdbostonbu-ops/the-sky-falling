@@ -10,6 +10,7 @@
 // ============================================================
 
 import { useState, useEffect } from "react";
+import { apiUrl } from "../lib/api";
 
 interface Score {
  id: number;
@@ -34,7 +35,7 @@ export const Leaderboard = ({ refreshKey }: LeaderboardProps) => {
  setLoading(true);
  setError(null);
  try {
- const response = await fetch("/api/scores/top");
+ const response = await fetch(apiUrl("/api/scores/top"));
  if (!response.ok) {
  throw new Error(`Server responded with ${response.status}`);
  }
