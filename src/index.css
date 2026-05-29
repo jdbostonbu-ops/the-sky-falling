@@ -1,0 +1,31 @@
+/* index.css
+   ============================================================
+   Global reset. Per the prompt: no !important is used anywhere.
+   ============================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: #0a0e1a;
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+button:active {
+  transform: scale(0.97);
+}
