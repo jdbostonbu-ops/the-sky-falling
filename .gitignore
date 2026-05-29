@@ -1,0 +1,5 @@
+server/node_modules
+server/scores.db
+dist/
+.env
+server/scores.db-*
