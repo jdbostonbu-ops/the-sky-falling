@@ -32,6 +32,10 @@ A 3D web game built with **React + TypeScript + Three.js** (`@react-three/fiber`
 
 Protect little dinosaur characters from falling shapes — drag a dino to move it, and line up its basket to catch shapes. No game over; it's a relaxed catch game.
 
+<div align="center">
+  <img src="theskyisfalling.gif" alt="The Sky is Falling gameplay" width="600" />
+</div>
+
 ## ✨ Tech Stack
 
 | Layer | Technology |
